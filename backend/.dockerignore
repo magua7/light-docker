@@ -1,0 +1,8 @@
+.venv
+.venv_bootstrap
+__pycache__
+*.pyc
+uploads
+runtime
+light_inspector.db
+model_assets/light_inspector

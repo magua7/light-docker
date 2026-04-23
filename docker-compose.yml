@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lightinspector-backend
+    restart: unless-stopped
+    environment:
+      PYTHONUNBUFFERED: "1"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-please-change-me-in-production}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-10080}
+      DATA_ROOT: /app/data
+      AUTH_DB_PATH: /app/data/auth/auth.db
+      USER_DATA_ROOT: /app/data/users
+      LIGHT_INSPECTOR_ENABLED: "true"
+      LIGHT_INSPECTOR_ASSETS_DIR: /app/model_assets/light_inspector
+      UPLOAD_DIR: /app/legacy/uploads
+      DATABASE_PATH: /app/legacy/light_inspector.db
+    volumes:
+      - ./backend/model_assets/light_inspector:/app/model_assets/light_inspector:ro
+      - ./backend/data:/app/data
+      - ./backend/uploads:/app/legacy/uploads:ro
+      - ./backend/light_inspector.db:/app/legacy/light_inspector.db:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: lightinspector-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"

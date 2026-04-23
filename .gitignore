@@ -1,0 +1,58 @@
+# Python virtual environments and caches
+backend/.venv/
+backend/.venv_bootstrap/
+.venv_bootstrap/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.python-version
+
+# Node dependencies and build caches
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+build/
+frontend/build/
+frontend/.vite/
+.vite/
+
+# Local runtime data
+.env
+.env.*
+!.env.example
+backend/data/
+backend/runtime/
+backend/uploads/
+uploads/
+data/
+runtime/
+backend/light_inspector.db
+backend/*.db
+*.db
+*.sqlite3
+*.log
+backend/model_assets/light_inspector/*.pt
+backend/model_assets/light_inspector/*.tif
+backend/model_assets/light_inspector/*.onnx
+backend/model_assets/light_inspector/*.pth
+backend/model_assets/light_inspector/*.engine
+
+# Keep dependency manifests and startup docs tracked
+!backend/requirements.txt
+!frontend/package.json
+!frontend/package-lock.json
+
+# IDE and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Misc cache folders
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage/
